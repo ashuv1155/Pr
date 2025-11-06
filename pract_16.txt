@@ -1,0 +1,59 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int queue[20], n, head, i, j, temp, seek = 0, index;
+
+    printf("Enter the number of disk requests: ");
+    scanf("%d", &n);
+
+    printf("Enter the disk request sequence: ");
+    for (i = 0; i < n; i++)
+        scanf("%d", &queue[i]);
+
+    printf("Enter the initial head position: ");
+    scanf("%d", &head);
+
+    // Add head position to queue for reference
+    queue[n] = head;
+    n++;
+
+    // Sort the queue in ascending order
+    for (i = 0; i < n - 1; i++) {
+        for (j = 0; j < n - i - 1; j++) {
+            if (queue[j] > queue[j + 1]) {
+                temp = queue[j];
+                queue[j] = queue[j + 1];
+                queue[j + 1] = temp;
+            }
+        }
+    }
+
+    // Find the index of the head in the sorted queue
+    for (i = 0; i < n; i++) {
+        if (queue[i] == head) {
+            index = i;
+            break;
+        }
+    }
+
+    printf("\nSeek Sequence is: ");
+
+    // Moving away from spindle (towards higher numbers)
+    for (i = index; i < n; i++) {
+        printf("%d ", queue[i]);
+    }
+
+    // Jump to the lowest request without going to the end
+    for (i = 0; i < index; i++) {
+        printf("%d ", queue[i]);
+    }
+
+    // Calculate total seek time
+    seek = (queue[n - 1] - head) + (queue[n - 1] - queue[0]);
+
+    printf("\nTotal Seek Time: %d", seek);
+    printf("\nAverage Seek Time: %.2f\n", (float)seek / (n - 1));
+
+    return 0;
+}

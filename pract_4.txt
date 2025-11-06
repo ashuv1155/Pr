@@ -1,0 +1,31 @@
+#include <stdio.h>
+#include <unistd.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+
+int main() {
+    pid_t pid;
+    printf("Parent Process ID: %d\n", getpid());
+
+    pid = fork(); // Create a new process
+
+    if (pid < 0) {
+        printf("Fork failed!\n");
+    } 
+    else if (pid == 0) {
+        // Child process
+        printf("Child Process ID: %d\n", getpid());
+        printf("Child executing a new program using execve()\n");
+
+        char *args[] = {"/bin/ls", "-l", NULL}; // run ls -l
+        execve("/bin/ls", args, NULL);  // replace current process with ls
+        printf("This line won't be printed if execve is successful!\n");
+    } 
+    else {
+        // Parent process
+        wait(NULL); // wait for child to complete
+        printf("Child process finished. Parent exiting.\n");
+    }
+
+    return 0;
+}

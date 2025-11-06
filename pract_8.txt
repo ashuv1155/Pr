@@ -1,0 +1,79 @@
+#include <stdio.h>
+#include <pthread.h>
+#include <semaphore.h>
+#include <unistd.h>
+
+pthread_mutex_t mutex;   // for mutual exclusion when updating reader count
+pthread_mutex_t wrt;     // for writers (only one can write at a time)
+int readcount = 0;       // number of active readers
+int data = 0;            // shared data
+
+void* reader(void* arg) {
+    int id = *((int*)arg);
+
+    for (int i = 0; i < 10; i++) {
+        pthread_mutex_lock(&mutex);
+        readcount++;
+        if (readcount == 1)
+            pthread_mutex_lock(&wrt);  // first reader locks writer
+        pthread_mutex_unlock(&mutex);
+
+        // Reading section
+        printf("Reader %d is reading data: %d\n", id, data);
+        sleep(1);
+
+        pthread_mutex_lock(&mutex);
+        readcount--;
+        if (readcount == 0)
+            pthread_mutex_unlock(&wrt); // last reader unlocks writer
+        pthread_mutex_unlock(&mutex);
+
+        sleep(1);
+    }
+    return NULL;
+}
+
+void* writer(void* arg) {
+    int id = *((int*)arg);
+
+    for (int i = 0; i < 10; i++) {
+        pthread_mutex_lock(&wrt);  // only one writer at a time
+
+        data++;  // writing to shared data
+        printf("Writer %d is writing data: %d\n", id, data);
+        sleep(1);
+
+        pthread_mutex_unlock(&wrt);
+        sleep(1);
+    }
+    return NULL;
+}
+
+int main() {
+    pthread_t rtid[3], wtid[2];
+    int rid[3] = {1, 2, 3};
+    int wid[2] = {1, 2};
+
+    pthread_mutex_init(&mutex, NULL);
+    pthread_mutex_init(&wrt, NULL);
+
+    // Create reader threads
+    for (int i = 0; i < 3; i++)
+        pthread_create(&rtid[i], NULL, reader, &rid[i]);
+
+    // Create writer threads
+    for (int i = 0; i < 2; i++)
+        pthread_create(&wtid[i], NULL, writer, &wid[i]);
+
+    // Join threads
+    for (int i = 0; i < 3; i++)
+        pthread_join(rtid[i], NULL);
+    for (int i = 0; i < 2; i++)
+        pthread_join(wtid[i], NULL);
+
+    pthread_mutex_destroy(&mutex);
+    pthread_mutex_destroy(&wrt);
+
+    printf("\nAll readers and writers finished successfully.\n");
+    return 0;
+}

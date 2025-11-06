@@ -1,0 +1,90 @@
+#include <stdio.h>
+#include <limits.h>
+
+struct Process {
+    int pid;    // Process ID
+    int at;     // Arrival Time
+    int bt;     // Burst Time
+    int rt;     // Remaining Time
+    int ct;     // Completion Time
+    int tat;    // Turnaround Time
+    int wt;     // Waiting Time
+};
+
+int main() {
+    int n, completed = 0, time = 0, shortest;
+    float avgWT = 0, avgTAT = 0;
+
+    printf("Enter number of processes: ");
+    scanf("%d", &n);
+
+    struct Process p[n];
+
+    // Input process details
+    for (int i = 0; i < n; i++) {
+        p[i].pid = i + 1;
+        printf("\nEnter Arrival Time for P%d: ", i + 1);
+        scanf("%d", &p[i].at);
+        printf("Enter Burst Time for P%d: ", i + 1);
+        scanf("%d", &p[i].bt);
+        p[i].rt = p[i].bt; // initially remaining time = burst time
+    }
+
+    printf("\nGantt Chart (Execution Order):\n");
+
+    int prev = -1; // To track process switching
+
+    // Loop until all processes complete
+    while (completed != n) {
+        shortest = -1;
+        int minRT = INT_MAX;
+
+        // Find process with minimum remaining time among arrived ones
+        for (int i = 0; i < n; i++) {
+            if (p[i].at <= time && p[i].rt > 0 && p[i].rt < minRT) {
+                minRT = p[i].rt;
+                shortest = i;
+            }
+        }
+
+        // If no process has arrived yet, increment time
+        if (shortest == -1) {
+            time++;
+            continue;
+        }
+
+        // Print only when process switches (for Gantt chart clarity)
+        if (prev != p[shortest].pid) {
+            printf(" [P%d] ", p[shortest].pid);
+            prev = p[shortest].pid;
+        }
+
+        // Execute the shortest remaining process for 1 time unit
+        p[shortest].rt--;
+        time++;
+
+        // If process finishes
+        if (p[shortest].rt == 0) {
+            completed++;
+            p[shortest].ct = time;
+            p[shortest].tat = p[shortest].ct - p[shortest].at;
+            p[shortest].wt = p[shortest].tat - p[shortest].bt;
+            avgWT += p[shortest].wt;
+            avgTAT += p[shortest].tat;
+        }
+    }
+
+    // Display Results
+    printf("\n\n------------------------------------------------------------\n");
+    printf("Process\tArrival\tBurst\tWaiting\tTurnaround\tCompletion\n");
+    printf("------------------------------------------------------------\n");
+    for (int i = 0; i < n; i++) {
+        printf("P%d\t%d\t%d\t%d\t%d\t\t%d\n",
+               p[i].pid, p[i].at, p[i].bt, p[i].wt, p[i].tat, p[i].ct);
+    }
+    printf("------------------------------------------------------------\n");
+    printf("Average Waiting Time: %.2f\n", avgWT / n);
+    printf("Average Turnaround Time: %.2f\n", avgTAT / n);
+
+    return 0;
+}

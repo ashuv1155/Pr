@@ -1,0 +1,47 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int n, head, i, j, min, pos, diff, seek = 0, completed = 0;
+    int queue[20], visited[20] = {0};
+
+    printf("Enter the number of disk requests: ");
+    scanf("%d", &n);
+
+    printf("Enter the disk request sequence: ");
+    for (i = 0; i < n; i++)
+        scanf("%d", &queue[i]);
+
+    printf("Enter the initial head position: ");
+    scanf("%d", &head);
+
+    printf("\nSeek Sequence is: ");
+    while (completed < n) {
+        min = 9999;
+        pos = -1;
+
+        // Find the request closest to the current head position
+        for (i = 0; i < n; i++) {
+            if (!visited[i]) {
+                diff = abs(queue[i] - head);
+                if (diff < min) {
+                    min = diff;
+                    pos = i;
+                }
+            }
+        }
+
+        // Move head to the closest track
+        visited[pos] = 1;
+        seek += min;
+        head = queue[pos];
+        printf("%d ", queue[pos]);
+
+        completed++;
+    }
+
+    printf("\nTotal Seek Time: %d", seek);
+    printf("\nAverage Seek Time: %.2f\n", (float)seek / n);
+
+    return 0;
+}

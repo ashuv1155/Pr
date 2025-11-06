@@ -1,0 +1,62 @@
+#!/bin/bash
+
+while true
+do
+    echo "-------------------------------"
+    echo " MENU "
+    echo "-------------------------------"
+    echo "1. Find greatest of 3 numbers"
+    echo "2. Find reverse of a number"
+    echo "3. Find sum of digits of a number"
+    echo "4. Exit"
+    echo "-------------------------------"
+    read -p "Enter your choice: " ch
+
+    case $ch in
+        1)
+            echo "Enter three numbers:"
+            read a b c
+            if [ $a -gt $b ] && [ $a -gt $c ]
+            then
+                echo "Greatest number is: $a"
+            elif [ $b -gt $a ] && [ $b -gt $c ]
+            then
+                echo "Greatest number is: $b"
+            else
+                echo "Greatest number is: $c"
+            fi
+            ;;
+        2)
+            read -p "Enter a number: " n
+            rev=0
+            num=$n
+            while [ $n -gt 0 ]
+            do
+                rem=$((n % 10))
+                rev=$((rev * 10 + rem))
+                n=$((n / 10))
+            done
+            echo "Reverse of $num is: $rev"
+            ;;
+        3)
+            read -p "Enter a number: " n
+            sum=0
+            num=$n
+            while [ $n -gt 0 ]
+            do
+                rem=$((n % 10))
+                sum=$((sum + rem))
+                n=$((n / 10))
+            done
+            echo "Sum of digits of $num is: $sum"
+            ;;
+        4)
+            echo "Exiting program..."
+            exit
+            ;;
+        *)
+            echo "Invalid choice! Please try again."
+            ;;
+    esac
+    echo ""
+done

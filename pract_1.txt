@@ -1,0 +1,175 @@
+🧠 Study of Basic Linux Commands
+Below is a detailed explanation (with syntax + example + output) of each command you mentioned.
+I’ll also include loops, arithmetic comparisons, conditional statements, and text processing commands like grep and sed.
+
+🧩 1. echo command
+📘 Purpose:
+Used to display a message or value of a variable.
+🧱 Syntax:
+echo [option] [string]
+
+🧪 Example:
+echo "Hello Vedant"
+
+🧾 Output:
+Hello Vedant
+
+
+📂 2. ls command
+📘 Purpose:
+Lists files and directories in the current directory.
+🧪 Examples:
+ls           # list files
+ls -l        # list files with details (permissions, size, etc.)
+ls -a        # include hidden files
+
+
+📥 3. read command
+📘 Purpose:
+Takes input from the user and stores it in a variable.
+🧪 Example:
+echo "Enter your name:"
+read name
+echo "Hello $name"
+
+🧾 Output:
+Enter your name:
+Vedant
+Hello Vedant
+
+
+📖 4. cat command
+📘 Purpose:
+Display, create, or combine text files.
+🧪 Examples:
+cat file.txt         # display contents of file
+cat > newfile.txt    # create new file and add content
+cat file1 file2 > merged.txt  # combine files
+
+
+📝 5. touch command
+📘 Purpose:
+Create an empty file or update the file’s modification time.
+🧪 Example:
+touch sample.txt
+
+Creates a new empty file named sample.txt.
+
+⚙️ 6. test command
+📘 Purpose:
+Used for comparison in shell scripts (numbers, strings, files).
+🧪 Examples:
+a=5
+b=10
+
+if test $a -lt $b
+then
+  echo "$a is less than $b"
+fi
+
+🧾 Output:
+5 is less than 10
+
+
+🔁 7. Loops in Shell
+🌀 FOR loop
+for i in 1 2 3 4 5
+do
+  echo "Number: $i"
+done
+
+Output:
+Number: 1
+Number: 2
+...
+
+
+🔁 WHILE loop
+i=1
+while [ $i -le 5 ]
+do
+  echo "Value: $i"
+  i=`expr $i + 1`
+done
+
+Output:
+Value: 1
+Value: 2
+...
+
+
+➗ 8. Arithmetic Operations
+📘 Syntax:
+Use expr or $(( )).
+🧪 Example:
+a=10
+b=5
+sum=$((a + b))
+echo "Sum = $sum"
+
+Output:
+Sum = 15
+
+
+⚖️ 9. Comparison Operators
+TypeOperatorMeaningInteger-eqequal toInteger-nenot equalInteger-ltless thanInteger-gtgreater thanInteger-leless than or equalInteger-gegreater than or equalString=equalString!=not equal
+
+💡 10. Conditional Statements (if...else)
+🧪 Example:
+echo "Enter number:"
+read n
+if [ $n -gt 0 ]
+then
+  echo "Positive number"
+else
+  echo "Not positive"
+fi
+
+
+🔍 11. grep command
+📘 Purpose:
+Search for a pattern in a file.
+🧪 Examples:
+grep "Linux" notes.txt         # find 'Linux' in notes.txt
+grep -i "linux" notes.txt      # ignore case
+grep -n "Linux" notes.txt      # show line numbers
+
+
+✂️ 12. sed command
+📘 Purpose:
+Stream editor — used to search, replace, or delete text in files.
+🧪 Examples:
+sed 's/Linux/Unix/' file.txt       # replace first occurrence of 'Linux' with 'Unix'
+sed 's/Linux/Unix/g' file.txt      # replace all occurrences
+sed -n '2,4p' file.txt             # print lines 2 to 4
+
+
+🧰 13. Example: Combined Script
+📜 Script: basic_demo.sh
+#!/bin/bash
+echo "Enter first number:"
+read a
+echo "Enter second number:"
+read b
+
+sum=$((a + b))
+echo "Sum: $sum"
+
+if [ $a -gt $b ]
+then
+  echo "$a is greater"
+else
+  echo "$b is greater"
+fi
+
+echo "Files in current directory:"
+ls
+
+▶️ Run:
+bash basic_demo.sh
+
+
+✅ Summary Table
+CommandPurposeechoDisplay text or variable valuelsList directory contentsreadTake user inputcatView or create filestouchCreate an empty filetestCompare numbers/strings/filesfor, whileLoop structuresexpr / $(( ))Perform arithmeticgrepSearch textsedEdit text streams
+
+Would you like me to prepare a menu-driven shell program that demonstrates all these commands interactively (for lab submission)?
